@@ -44,24 +44,30 @@ A versão insegura em `lab/app_insecure.py` representa o risco de concatenar ent
 
 ## Validação documentada
 
-O relatório e as capturas fornecidas para esta entrega registram sessões do Hermes Agent v1.0.8, análise de SQL Injection, uma tentativa intermediária de correção que apresentou erro de execução e orientação para parametrização e hashing, além de dois cenários de mentoria sobre servidor Ubuntu. As capturas disponíveis no repositório estão listadas abaixo.
+O relatório e as capturas fornecidas para esta entrega registram sessões do Hermes Agent v1.0.8, análise de SQL Injection, uma tentativa intermediária de correção que apresentou erro de execução e orientação para parametrização e hashing, além de dois cenários de mentoria sobre servidor Ubuntu.
 
-**Validação adicional realizada nesta atualização:** os quatro testes automatizados em `tests/test_app.py` foram executados localmente com sucesso. Isso valida o exemplo `agent/app.py`; não equivale a executar novamente o Hermes Agent nem a homologar um servidor Ubuntu.
+**Validação adicional registrada:** os quatro testes automatizados em `tests/test_app.py` foram executados localmente com sucesso na etapa anterior. Isso valida o exemplo `agent/app.py`; não equivale a executar novamente o Hermes Agent nem a homologar um servidor Ubuntu.
 
 ## Evidências disponíveis no GitHub
 
+As doze capturas válidas do ZIP já estão presentes na pasta `evidence/`. A comparação foi feita pelo conteúdo binário de cada arquivo (hash Git), não apenas pelo nome. Não foram encontradas capturas duplicadas entre o ZIP e o repositório.
+
 | Etapa | Captura |
 |---|---|
-| Inicialização do Hermes e código inicial | ![Inicialização](evidence/Captura%20de%20tela%202026-12-20%20161652.png) |
-| Análise AppSec | ![Análise AppSec](evidence/Captura%20de%20tela%202026-12-20%20162215.png) |
-| Verificação do provedor | ![Provedor](evidence/Captura%20de%20tela%202026-12-20%20162655.png) |
-| Revalidação do código | ![Revalidação](evidence/Captura%20de%20tela%202026-12-20%20163715.png) |
-| Auditoria SQL | ![Auditoria SQL](evidence/Captura%20de%20tela%202026-12-20%20165344.png) |
-| Recomendação de correção | ![Correção](evidence/Captura%20de%20tela%202026-12-20%20165412.png) |
-| Base de conhecimento | ![Conhecimento](evidence/Captura%20de%20tela%202026-12-20%20173124.png) |
-| Organização das skills | ![Skills](evidence/Captura%20de%20tela%202026-12-20%20173144.png) |
+| Inicialização do Hermes e código inicial | [161652.png](evidence/Captura%20de%20tela%202026-12-20%20161652.png) |
+| Análise AppSec | [162215.png](evidence/Captura%20de%20tela%202026-12-20%20162215.png) |
+| Verificação do provedor | [162655.png](evidence/Captura%20de%20tela%202026-12-20%20162655.png) |
+| Revalidação do código | [163715.png](evidence/Captura%20de%20tela%202026-12-20%20163715.png) |
+| Auditoria SQL | [165344.png](evidence/Captura%20de%20tela%202026-12-20%20165344.png) |
+| Recomendação de correção | [165412.png](evidence/Captura%20de%20tela%202026-12-20%20165412.png) |
+| Base de conhecimento | [173124.png](evidence/Captura%20de%20tela%202026-12-20%20173124.png) |
+| Organização das skills | [173144.png](evidence/Captura%20de%20tela%202026-12-20%20173144.png) |
+| Documentação da skill | [173155.png](evidence/Captura%20de%20tela%202026-12-20%20173155.png) |
+| Atualização do manifesto | [174355.png](evidence/Captura%20de%20tela%202026-12-20%20174355.png) |
+| Mentoria: servidor Ubuntu | [174811.png](evidence/Captura%20de%20tela%202026-12-20%20174811.png) |
+| Mentoria: laboratório com contexto | [175215.png](evidence/Captura%20de%20tela%202026-12-20%20175215.png) |
 
-As imagens acima são as oito referências que estavam no README anterior; a imagem de 127 bytes não é uma captura legível e foi removida da apresentação. As demais capturas do ZIP original ainda precisam ser adicionadas ao GitHub para que todas as evidências descritas no relatório fiquem reunidas neste repositório.
+O arquivo `173100.png` também aparece na pasta, mas tem apenas 127 bytes e não é uma captura legível; por isso, não foi contado entre as doze evidências válidas.
 
 ## Referências técnicas
 
@@ -100,4 +106,3 @@ Descrição sugerida para o campo **About**:
 `Especialização defensiva do DIO Agent com Hermes, focada em mentoria de cibersegurança e análise de vulnerabilidades.`
 
 Tópicos sugeridos: `cybersecurity`, `python`, `hermes-agent`, `vulnerability-analysis`, `security`.
-
