@@ -15,7 +15,7 @@ Ensinar o estudante a pensar como analista: entender o contexto, delimitar autor
 - `agent/knowledge/security-basics.md`: vulnerabilidade, ameaça, risco, tríade CIA e boas práticas.
 - `agent/app.py`: exemplo de autenticação SQLite com consultas parametrizadas e hash PBKDF2 com salt.
 - `lab/app_insecure.py` e `lab/app_fixed.py`: exemplos didáticos de revisão e correção de SQL.
-- `skills/vulnerability-analysis/SKILL.md`: fluxo de análise, perguntas de contexto, avaliação de risco, mitigação e validação.
+- `skills/`: preserva as seis skills originais do DIO Agent (`study-plan`, `unblock-challenge`, `explain-concept`, `web-search`, `portfolio-review` e `ai-builder-path`) e acrescenta `vulnerability-analysis`.
 - `skills/vulnerability-analysis/README.md`: resumo de uso da skill.
 - `tests/test_app.py`: testes locais para login correto, senha incorreta, usuário inexistente e entrada que não deve autenticar.
 
@@ -67,7 +67,6 @@ As doze capturas válidas do ZIP já estão presentes na pasta `evidence/`. A co
 | Mentoria: servidor Ubuntu | [174811.png](evidence/Captura%20de%20tela%202026-12-20%20174811.png) |
 | Mentoria: laboratório com contexto | [175215.png](evidence/Captura%20de%20tela%202026-12-20%20175215.png) |
 
-O arquivo `173100.png` também aparece na pasta, mas tem apenas 127 bytes e não é uma captura legível; por isso, não foi contado entre as doze evidências válidas.
 
 ## Referências técnicas
 
