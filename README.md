@@ -1,72 +1,75 @@
-# DIO Agent — Especialização em Cibersegurança
+# GuardAI — Especialização de Cibersegurança para o DIO Agent
 
-Projeto de personalização do [DIO Agent original](https://github.com/digitalinnovationone/dio-agent) para apoiar estudos de segurança de aplicações e análise defensiva de vulnerabilidades.
+Projeto educacional que especializa o [DIO Agent](https://github.com/digitalinnovationone/dio-agent), usando a abordagem de mentoria do Hermes Agent, em fundamentos de segurança da informação e análise defensiva de vulnerabilidades.
 
-> Este repositório é uma extensão educacional. Os testes devem ocorrer somente em aplicações próprias ou ambientes de laboratório autorizados.
+> Escopo: estudo e defesa. Analise somente código, aplicações e ambientes próprios ou para os quais exista autorização explícita.
 
 ## Objetivo
 
-Adicionar ao mentor DIO uma skill de análise de vulnerabilidades, uma base de conhecimento de segurança e orientações para que o agente faça perguntas de contexto antes de sugerir verificações ou correções.
+Ensinar o estudante a pensar como analista: entender o contexto, delimitar autorização e escopo, identificar evidências, explicar riscos, recomendar correções e validar mudanças sem presumir que uma hipótese seja uma vulnerabilidade confirmada.
 
-## O que foi acrescentado
+## O que o repositório contém
 
-- `skills/vulnerability-analysis/SKILL.md`: fluxo de análise defensiva, perguntas de contexto, avaliação de impacto, probabilidade e severidade, evidências e correção.
-- `skills/vulnerability-analysis/README.md`: documentação da nova skill.
-- `agent/knowledge/security-basics.md`: conceitos de vulnerabilidade, ameaça, risco, tríade CIA e boas práticas.
-- `agent/persona.md`: seção adicional sobre postura em cibersegurança.
-- `AGENTS.md`: registro da nova skill na tabela de roteamento.
-- `lab/app_insecure.py` e `lab/app_fixed.py`: exemplos didáticos de consulta SQL insegura e sua correção com parâmetros.
+- `AGENTS.md`: mantém as seis skills originais documentadas e registra `vulnerability-analysis`.
+- `agent/persona.md`: postura de mentor e regras de segurança defensiva.
+- `agent/knowledge/security-basics.md`: vulnerabilidade, ameaça, risco, tríade CIA e boas práticas.
+- `agent/app.py`: exemplo de autenticação SQLite com consultas parametrizadas e hash PBKDF2 com salt.
+- `lab/app_insecure.py` e `lab/app_fixed.py`: exemplos didáticos de revisão e correção de SQL.
+- `skills/vulnerability-analysis/SKILL.md`: fluxo de análise, perguntas de contexto, avaliação de risco, mitigação e validação.
+- `skills/vulnerability-analysis/README.md`: resumo de uso da skill.
+- `tests/test_app.py`: testes locais para login correto, senha incorreta, usuário inexistente e entrada que não deve autenticar.
 
-## Como usar
+## Como executar os testes locais
 
-1. Instale e configure um harness compatível com `AGENTS.md`, como Hermes, seguindo a documentação oficial: https://hermes-agent.nousresearch.com/docs
-2. Clone este repositório e abra a pasta do projeto no harness.
-3. Peça ao agente uma análise de segurança de um código ou sistema de laboratório que você controla.
-4. Responda às perguntas de contexto. O agente deve identificar limites de autorização e escopo antes de sugerir verificações.
-5. Após aplicar uma correção, solicite uma nova revisão para verificar se o problema foi tratado.
+Requer Python 3.10 ou superior. Na raiz do repositório, execute:
 
-## Exemplo didático: SQL
+```bash
+python -m unittest discover -s tests -v
+```
 
-Os arquivos em `lab/` mostram a diferença entre montar uma consulta por concatenação de texto e usar parâmetros. Eles são exemplos de código para leitura e revisão; não incluem instruções para atacar sistemas reais.
+Os testes usam SQLite em memória e credenciais fictícias. Eles não acessam rede nem sistemas externos.
 
-Uma análise responsável deve:
-- confirmar propriedade ou autorização e escopo;
-- identificar o componente e o comportamento observado;
-- explicar causa, impacto e condições relevantes;
-- classificar impacto e probabilidade, justificando a severidade;
-- recomendar correção e validação em ambiente controlado;
-- registrar limitações e incertezas.
+## Como usar com Hermes Agent
 
-## MITRE ATT&CK e classificação
+1. Instale e configure o Hermes conforme a documentação oficial: https://hermes-agent.nousresearch.com/docs
+2. Abra a pasta deste projeto no ambiente configurado.
+3. Solicite uma revisão de código ou uma avaliação de laboratório próprio/autorizado.
+4. Forneça contexto sem compartilhar senhas, tokens, chaves privadas ou dados pessoais.
+5. Peça que o agente explique o raciocínio antes de recomendar correções.
+6. Depois da correção, solicite uma reavaliação e registre o resultado.
 
-A skill orienta o agente a consultar a matriz MITRE ATT&CK quando houver contexto suficiente e a não inventar mapeamentos. A técnica T1190 (Exploit Public-Facing Application) é uma referência de alto nível para exploração de aplicações expostas; não é uma classificação exclusiva de SQL injection. Para descrever a fraqueza de consulta SQL, considere também CWE-89 e a terminologia OWASP, deixando clara a diferença entre fraqueza, vulnerabilidade e técnica de ataque.
+## Exemplo de SQL Injection e mitigação
 
-Referências:
-- MITRE ATT&CK: https://attack.mitre.org/techniques/T1190/
-- CWE-89: https://cwe.mitre.org/data/definitions/89.html
-- OWASP SQL Injection Prevention: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
+A versão insegura em `lab/app_insecure.py` representa o risco de concatenar entradas diretamente em uma consulta SQL. A versão corrigida usa parâmetros posicionais. O exemplo de autenticação em `agent/app.py` vai além: consulta o usuário com parâmetro e compara um hash PBKDF2 com salt, sem armazenar a senha em texto puro.
 
-## Evidências da atividade
+## Validação documentada
 
-As capturas de tela e os resultados reais de execução devem ser adicionados pelo estudante em `evidence/`. Nenhuma captura ou resultado de teste é declarado como realizado neste repositório. Inclua evidências somente depois de executar os passos no seu próprio ambiente.
+O relatório e as capturas fornecidas para esta entrega registram sessões do Hermes Agent v1.0.8, análise de SQL Injection, uma tentativa intermediária de correção que apresentou erro de execução e orientação para parametrização e hashing, além de dois cenários de mentoria sobre servidor Ubuntu. As capturas disponíveis no repositório estão listadas abaixo.
 
+**Validação adicional realizada nesta atualização:** os quatro testes automatizados em `tests/test_app.py` foram executados localmente com sucesso. Isso valida o exemplo `agent/app.py`; não equivale a executar novamente o Hermes Agent nem a homologar um servidor Ubuntu.
 
-## Evidências visuais disponíveis
+## Evidências disponíveis no GitHub
 
-As capturas abaixo já estão versionadas na pasta `evidence/`. Elas registram etapas do desenvolvimento. A imagem de 127 bytes foi deixada de fora por não ser uma captura legível.
-
-| Etapa | Evidência |
+| Etapa | Captura |
 |---|---|
-| Inicialização do Hermes e código inicial | ![Inicialização do Hermes](evidence/Captura%20de%20tela%202026-12-20%20161652.png) |
+| Inicialização do Hermes e código inicial | ![Inicialização](evidence/Captura%20de%20tela%202026-12-20%20161652.png) |
 | Análise AppSec | ![Análise AppSec](evidence/Captura%20de%20tela%202026-12-20%20162215.png) |
-| Verificação do provedor | ![Verificação do provedor](evidence/Captura%20de%20tela%202026-12-20%20162655.png) |
+| Verificação do provedor | ![Provedor](evidence/Captura%20de%20tela%202026-12-20%20162655.png) |
 | Revalidação do código | ![Revalidação](evidence/Captura%20de%20tela%202026-12-20%20163715.png) |
 | Auditoria SQL | ![Auditoria SQL](evidence/Captura%20de%20tela%202026-12-20%20165344.png) |
-| Recomendação de correção | ![Correção SQL](evidence/Captura%20de%20tela%202026-12-20%20165412.png) |
-| Arquivo de conhecimento | ![Conhecimento](evidence/Captura%20de%20tela%202026-12-20%20173124.png) |
+| Recomendação de correção | ![Correção](evidence/Captura%20de%20tela%202026-12-20%20165412.png) |
+| Base de conhecimento | ![Conhecimento](evidence/Captura%20de%20tela%202026-12-20%20173124.png) |
 | Organização das skills | ![Skills](evidence/Captura%20de%20tela%202026-12-20%20173144.png) |
 
-> Observação: as imagens comprovam etapas de edição e análise registradas nas capturas. Não substituem evidências adicionais de execução final caso a avaliação solicite uma demonstração específica.
+As imagens acima são as oito referências que estavam no README anterior; a imagem de 127 bytes não é uma captura legível e foi removida da apresentação. As demais capturas do ZIP original ainda precisam ser adicionadas ao GitHub para que todas as evidências descritas no relatório fiquem reunidas neste repositório.
+
+## Referências técnicas
+
+- [DIO Agent — repositório original](https://github.com/digitalinnovationone/dio-agent)
+- [Hermes Agent — documentação](https://hermes-agent.nousresearch.com/docs)
+- [OWASP SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)
+- [CWE-89](https://cwe.mitre.org/data/definitions/89.html)
+- [MITRE ATT&CK T1190](https://attack.mitre.org/techniques/T1190/) — referência contextual de alto nível, não uma classificação exclusiva de SQL Injection.
 
 ## Estrutura
 
@@ -75,19 +78,26 @@ As capturas abaixo já estão versionadas na pasta `evidence/`. Elas registram e
 ├── AGENTS.md
 ├── README.md
 ├── agent/
+│   ├── app.py
 │   ├── persona.md
 │   └── knowledge/
 │       └── security-basics.md
+├── evidence/
 ├── lab/
 │   ├── app_insecure.py
 │   └── app_fixed.py
-└── skills/
-    └── vulnerability-analysis/
-        ├── README.md
-        └── SKILL.md
+├── skills/
+│   └── vulnerability-analysis/
+│       ├── README.md
+│       └── SKILL.md
+└── tests/
+    └── test_app.py
 ```
 
-## Projeto-base
+## Sobre e tópicos do GitHub
 
-O DIO Agent original e suas demais skills estão no repositório oficial: https://github.com/digitalinnovationone/dio-agent. Esta entrega documenta e implementa os arquivos específicos da especialização; para acompanhar o projeto-base integral, consulte o repositório oficial.
+Descrição sugerida para o campo **About**:
+`Especialização defensiva do DIO Agent com Hermes, focada em mentoria de cibersegurança e análise de vulnerabilidades.`
+
+Tópicos sugeridos: `cybersecurity`, `python`, `hermes-agent`, `vulnerability-analysis`, `security`.
 
