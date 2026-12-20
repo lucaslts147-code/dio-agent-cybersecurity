@@ -50,6 +50,24 @@ Referências:
 
 As capturas de tela e os resultados reais de execução devem ser adicionados pelo estudante em `evidence/`. Nenhuma captura ou resultado de teste é declarado como realizado neste repositório. Inclua evidências somente depois de executar os passos no seu próprio ambiente.
 
+
+## Evidências visuais disponíveis
+
+As capturas abaixo já estão versionadas na pasta `evidence/`. Elas registram etapas do desenvolvimento. A imagem de 127 bytes foi deixada de fora por não ser uma captura legível.
+
+| Etapa | Evidência |
+|---|---|
+| Inicialização do Hermes e código inicial | ![Inicialização do Hermes](evidence/Captura%20de%20tela%202026-12-20%20161652.png) |
+| Análise AppSec | ![Análise AppSec](evidence/Captura%20de%20tela%202026-12-20%20162215.png) |
+| Verificação do provedor | ![Verificação do provedor](evidence/Captura%20de%20tela%202026-12-20%20162655.png) |
+| Revalidação do código | ![Revalidação](evidence/Captura%20de%20tela%202026-12-20%20163715.png) |
+| Auditoria SQL | ![Auditoria SQL](evidence/Captura%20de%20tela%202026-12-20%20165344.png) |
+| Recomendação de correção | ![Correção SQL](evidence/Captura%20de%20tela%202026-12-20%20165412.png) |
+| Arquivo de conhecimento | ![Conhecimento](evidence/Captura%20de%20tela%202026-12-20%20173124.png) |
+| Organização das skills | ![Skills](evidence/Captura%20de%20tela%202026-12-20%20173144.png) |
+
+> Observação: as imagens comprovam etapas de edição e análise registradas nas capturas. Não substituem evidências adicionais de execução final caso a avaliação solicite uma demonstração específica.
+
 ## Estrutura
 
 ```
